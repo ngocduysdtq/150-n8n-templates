@@ -1,0 +1,107 @@
+{
+  "nodes": [
+    {
+      "name": "On clicking 'execute'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        250,
+        200
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "name": "Microsoft To Do",
+      "type": "n8n-nodes-base.microsoftToDo",
+      "position": [
+        450,
+        200
+      ],
+      "parameters": {
+        "title": "Document Microsoft To Do node",
+        "operation": "create",
+        "taskListId": "YOUR_MICROSOFT_TO_DO_LIST_ID",
+        "additionalFields": {
+          "importance": "high"
+        }
+      },
+      "credentials": {
+        "microsoftToDoOAuth2Api": "microsoftToDoOAuth2Api"
+      },
+      "typeVersion": 1
+    },
+    {
+      "name": "Microsoft To Do1",
+      "type": "n8n-nodes-base.microsoftToDo",
+      "position": [
+        650,
+        200
+      ],
+      "parameters": {
+        "taskId": "={{$json[\"id\"]}}",
+        "operation": "update",
+        "taskListId": "YOUR_MICROSOFT_TO_DO_LIST_ID",
+        "updateFields": {
+          "status": "inProgress"
+        }
+      },
+      "credentials": {
+        "microsoftToDoOAuth2Api": "microsoftToDoOAuth2Api"
+      },
+      "typeVersion": 1
+    },
+    {
+      "name": "Microsoft To Do2",
+      "type": "n8n-nodes-base.microsoftToDo",
+      "position": [
+        850,
+        200
+      ],
+      "parameters": {
+        "taskId": "={{$json[\"id\"]}}",
+        "taskListId": "YOUR_MICROSOFT_TO_DO_LIST_ID"
+      },
+      "credentials": {
+        "microsoftToDoOAuth2Api": "microsoftToDoOAuth2Api"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "Microsoft To Do": {
+      "main": [
+        [
+          {
+            "node": "Microsoft To Do1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Microsoft To Do1": {
+      "main": [
+        [
+          {
+            "node": "Microsoft To Do2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On clicking 'execute'": {
+      "main": [
+        [
+          {
+            "node": "Microsoft To Do",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "name": "1114 Create Update And Get A Task In Microsoft To Do",
+  "active": false
+}
